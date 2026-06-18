@@ -1,0 +1,33 @@
+HTTP-message = request-line CRLF
+                *( field-line CRLF )
+                CRLF
+                [ message-body ]
+
+request-line    = method SP request-target SP HTTP-version
+method = token
+request-target = absolute-path
+HTTP-version = HTTP-name "/" DIGIT "." DIGIT
+HTTP-name = %s"HTTP"
+
+field-line   = field-name ":" OWS field-value OWS
+
+
+BWS           = <BWS, see [HTTP], Section 5.6.3>
+OWS           = <OWS, see [HTTP], Section 5.6.3>
+RWS           = <RWS, see [HTTP], Section 5.6.3>
+absolute-path = <absolute-path, see [HTTP], Section 4.1>
+field-name    = <field-name, see [HTTP], Section 5.1>
+field-value   = <field-value, see [HTTP], Section 5.5>
+obs-text      = <obs-text, see [HTTP], Section 5.6.4>
+quoted-string = <quoted-string, see [HTTP], Section 5.6.4>
+token         = <token, see [HTTP], Section 5.6.2>
+transfer-coding =
+                <transfer-coding, see [HTTP], Section 10.1.4>
+                
+
+
+[Method] [Request-URI] [HTTP-Version]\r\n
+Header-Name-1: Header-Value-1\r\n
+Header-Name-2: Header-Value-2\r\n
+\r\n
+[Optional Message Body (Payload)]

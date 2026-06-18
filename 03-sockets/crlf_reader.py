@@ -21,6 +21,7 @@ def main(read_func, max_newlines = -1):
     while True:
         d_bytes = read_func(8)
         if not d_bytes:
+            # If this is a tcp connection, the other side closed the connection
             break
         d = d_bytes.decode("utf-8")
         newline_position = d.find(CARRIAGE_RETURN + NEWLINE_CHAR)

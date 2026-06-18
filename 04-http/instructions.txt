@@ -1,0 +1,21 @@
+
+## Via STDIN
+
+echo "GET / HTTP/1.1" | python is_http.py
+
+echo "GET / HTTP/1.1\r\n\r\n" | python is_http.py
+
+## Via TCP
+
+python is_http.py 127.0.0.1 9054
+
+echo "GET / HTTP/1.1" | nc 127.0.0.1 9054
+
+echo "GET / HTTP/1.1\r\n\r\n" | nc 127.0.0.1 9054
+
+
+## curl
+
+So why does curl just hang??
+
+Our server is ready to read more bytes, but curl is done sending bytes.
