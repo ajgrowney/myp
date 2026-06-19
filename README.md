@@ -6,7 +6,7 @@ What we'll use:
 
     - https://en.wikipedia.org/wiki/UTF-8: to learn about utf-8
     - `ls -lh`: see the file size
-    - hexdump: to see the bytes
+    - `hexdump -C`: to see the bytes
     - `file -I <file>`: to see the file encoding
 
 - Bonus: Also show the `lsof` on the process to show the file being open
@@ -20,6 +20,10 @@ You'll learn about:
 - buffering 
 
 # 03: Sockets
+
+Files are a simple way that we persist an ordered set of bytes that we'll want to use later
+
+If we want to transfer those bytes to another machine, we have to transfer them. 
 
 Change `read` to `recv` and you have real-time processing of bytes from a socket.
 
@@ -39,3 +43,4 @@ When do we determine when to talk and when to listen?
 THAT is the protocol.
 
 - https://www.rfc-editor.org/rfc/rfc9110.html
+
